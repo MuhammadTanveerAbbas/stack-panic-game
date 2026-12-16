@@ -82,7 +82,7 @@ cp .env.example .env
 # Add your VITE_GROQ_API_KEY (optional)
 
 # 4. Run the development server
-npm run dev
+pnpm run dev
 
 # 5. Open in browser
 # http://localhost:5173
