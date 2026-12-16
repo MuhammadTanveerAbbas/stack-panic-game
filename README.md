@@ -164,22 +164,6 @@ This project is deployed on **Vercel**.
 
 ---
 
-## 🗺 Roadmap
-
-- [x] Core drag-and-drop gameplay
-- [x] 5 escalating difficulty levels
-- [x] AI-generated task titles via Groq
-- [x] Local leaderboard + match history
-- [x] Auto-save & resume
-- [x] Streak bonus system
-- [x] NeoBrutalism landing page
-- [ ] Online global leaderboard
-- [ ] More team member types
-- [ ] Mobile touch support improvements
-- [ ] Daily challenge mode
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to:
@@ -198,18 +182,12 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 👨‍💻 Built by The MVP Guy
+## 👨‍💻 Built by Muhammad Tanveer Abbas
 
-<div align="center">
-
-**Muhammad Tanveer Abbas**
-SaaS Developer | Building production-ready MVPs in 14–21 days
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-themvpguy.vercel.app-black?style=for-the-badge)](https://themvpguy.vercel.app)
-[![Twitter](https://img.shields.io/badge/Twitter-@themvpguy-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/themvpguy)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/muhammadtanveerabbas)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/MuhammadTanveerAbbas)
+[![Twitter](https://img.shields.io/badge/Twitter-@Tanveer-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/m_tanveerabbas)
 
-_If this project helped you, please consider giving it a ⭐_
+If this project helped you, please consider giving it a ⭐
 
 </div>
