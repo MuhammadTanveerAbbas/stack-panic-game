@@ -1,0 +1,20 @@
+# Stack Panic
+
+> Real-time SaaS ops game with startup chaos. Drag your team onto incoming tasks before they crash your startup, then survive the escalating levels.
+
+## Pages
+
+- [Stack Panic](https://stack-panic.vercel.app/): play the game, read the rules and see the local leaderboard
+
+## Project
+
+- [Source code](https://github.com/MuhammadTanveerAbbas/stack-panic-game): Vite, React and TypeScript
+- [Author](https://muhammadtanveerabbas.vercel.app/): Muhammad Tanveer Abbas
+
+## Facts
+
+- Category: browser game, real-time task management
+- Platform: web, free to play, no account needed
+- Data: game state, scores and preferences stay on the player's device (localStorage and cookies)
+- Optional AI: task titles come from Groq when a server key is configured, with curated fallback titles
+- Owner: Muhammad Tanveer Abbas

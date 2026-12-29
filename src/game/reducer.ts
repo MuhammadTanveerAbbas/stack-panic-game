@@ -66,6 +66,7 @@ export const initialState = (): GameState => ({
   tasksCrashed: 0,
   lastSpawnTime: 0,
   levelStartTime: 0,
+  pausedAt: 0,
   flashRed: false,
   playerName: "",
 });
@@ -87,16 +88,20 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case "PAUSE":
       if (state.gameStatus !== "playing") return state;
-      return { ...state, gameStatus: "paused" };
+      return { ...state, gameStatus: "paused", pausedAt: Date.now() };
 
-    case "RESUME":
+    case "RESUME": {
       if (state.gameStatus !== "paused") return state;
+      const pausedFor = state.pausedAt ? Date.now() - state.pausedAt : 0;
       return {
         ...state,
         gameStatus: "playing",
         lastSpawnTime: Date.now(),
-        levelStartTime: Date.now() - (Date.now() - state.levelStartTime),
+        /** Shift the level clock forward so paused time does not count. */
+        levelStartTime: state.levelStartTime + pausedFor,
+        pausedAt: 0,
       };
+    }
 
     case "LOAD_SAVE":
       return {
@@ -104,6 +109,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         gameStatus: "playing",
         lastSpawnTime: Date.now(),
         levelStartTime: Date.now(),
+        pausedAt: 0,
       };
 
     case "TICK": {

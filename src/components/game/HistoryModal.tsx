@@ -1,18 +1,28 @@
 import { getHistory } from "@/game/storage";
+import { didSurviveCampaign } from "@/game/constants";
+import { useEscapeClose } from "@/hooks/useEscapeClose";
 import { X, CheckCircle2, XCircle } from "lucide-react";
 
 export function HistoryModal({ onClose }: { onClose: () => void }) {
+  useEscapeClose(onClose);
   const history = getHistory();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4">
-      <div className="neo-card p-5 sm:p-6 max-w-lg w-full animate-bounce-in max-h-[90vh] flex flex-col">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Match history"
+        className="neo-card p-5 sm:p-6 max-w-lg w-full animate-bounce-in max-h-[90vh] flex flex-col"
+      >
         <div className="flex items-center justify-between mb-4 shrink-0">
           <h2 className="font-heading font-bold text-sm text-foreground uppercase tracking-wide">
             Match History
           </h2>
           <button
             onClick={onClose}
+            autoFocus
+            aria-label="Close match history"
             className="p-1.5 border-2 border-foreground rounded-lg hover:bg-secondary min-w-[36px] min-h-[36px] flex items-center justify-center"
             style={{ boxShadow: "2px 2px 0px hsl(0 0% 10%)" }}
           >
@@ -56,12 +66,12 @@ export function HistoryModal({ onClose }: { onClose: () => void }) {
                     </td>
                     <td
                       className={`py-2.5 pl-3 text-right font-bold flex items-center justify-end gap-1 ${
-                        record.outcome === "survived"
+                        didSurviveCampaign(record.level)
                           ? "text-primary"
                           : "text-destructive"
                       }`}
                     >
-                      {record.outcome === "survived" ? (
+                      {didSurviveCampaign(record.level) ? (
                         <>
                           <CheckCircle2 className="w-3 h-3" /> SURVIVED
                         </>

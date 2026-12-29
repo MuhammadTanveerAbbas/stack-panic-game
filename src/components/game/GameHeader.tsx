@@ -106,6 +106,7 @@ export function GameHeader({
               onClick={onClick}
               className="p-1.5 border-2 border-foreground rounded-lg bg-card hover:bg-secondary transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
               title={title}
+              aria-label={title}
               style={{ boxShadow: "2px 2px 0px hsl(0 0% 10%)" }}
             >
               <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-foreground" />
@@ -115,6 +116,8 @@ export function GameHeader({
             onClick={onToggleMute}
             className="p-1.5 border-2 border-foreground rounded-lg bg-card hover:bg-secondary transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
             title="Toggle sound"
+            aria-label={muted ? "Unmute sound" : "Mute sound"}
+            aria-pressed={muted}
             style={{ boxShadow: "2px 2px 0px hsl(0 0% 10%)" }}
           >
             {muted ? (

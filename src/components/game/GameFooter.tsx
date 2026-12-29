@@ -7,7 +7,10 @@ interface GameFooterProps {
 }
 
 export function GameFooter({ state }: GameFooterProps) {
-  const elapsed = (Date.now() - state.levelStartTime) / 1000;
+  /** While paused the clock is frozen, so show the level time at the pause moment. */
+  const now =
+    state.gameStatus === "paused" && state.pausedAt ? state.pausedAt : Date.now();
+  const elapsed = (now - state.levelStartTime) / 1000;
   const remaining = Math.max(0, LEVEL_DURATION - elapsed);
   const progress = ((LEVEL_DURATION - remaining) / LEVEL_DURATION) * 100;
   const config = getConfig(state.level);

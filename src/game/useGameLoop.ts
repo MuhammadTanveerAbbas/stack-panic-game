@@ -68,6 +68,8 @@ export function useGameLoop() {
   const startGame = useCallback((playerName?: string) => {
     lastTickRef.current = Date.now();
     lastSpawnRef.current = Date.now();
+    /** A new run must not leave the previous run resumable. */
+    clearSave();
     dispatch({ type: "START_GAME", playerName });
     setTimeout(async () => {
       const aiTitle = await generateTaskTitle("bug");

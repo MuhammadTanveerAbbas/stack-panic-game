@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -54,15 +52,6 @@
     --shadow-sm: 2px 2px 0px hsl(0 0% 10%);
     --shadow-md: 4px 4px 0px hsl(0 0% 10%);
     --shadow-lg: 6px 6px 0px hsl(0 0% 10%);
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 10%;
-    --sidebar-primary: 160 60% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 15% 93%;
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 0 0% 10%;
-    --sidebar-ring: 160 60% 45%;
   }
 }
 
@@ -81,6 +70,10 @@
   h5,
   h6 {
     font-family: "Space Grotesk", sans-serif;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 2px;
   }
 }
 
@@ -286,4 +279,16 @@
 }
 *::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
+}
+
+/* Respect the user's reduced motion setting: keep state changes, drop motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

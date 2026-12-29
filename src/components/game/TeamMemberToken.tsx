@@ -24,7 +24,15 @@ const SPECIALITY_LABELS: Record<string, string> = {
   investor_ping: "ALL",
 };
 
-export function TeamMemberToken({ member }: { member: TeamMember }) {
+export function TeamMemberToken({
+  member,
+  selected = false,
+  onSelect,
+}: {
+  member: TeamMember;
+  selected?: boolean;
+  onSelect?: () => void;
+}) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
       id: member.id,
@@ -42,12 +50,18 @@ export function TeamMemberToken({ member }: { member: TeamMember }) {
       ref={setNodeRef}
       {...listeners}
       {...attributes}
+      onClick={() => member.available && onSelect?.()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && member.available) onSelect?.();
+      }}
+      aria-pressed={selected}
       className={cn(
         "border-2 border-foreground rounded-xl p-3 transition-all select-none",
         "group/token",
         member.available
           ? "cursor-grab active:cursor-grabbing bg-card hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_hsl(0_0%_10%)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_hsl(0_0%_10%)]"
           : "opacity-50 cursor-not-allowed bg-muted",
+        selected && "ring-4 ring-primary ring-offset-2 ring-offset-background",
         isDragging && "opacity-80 rotate-2 scale-105",
       )}
       style={{

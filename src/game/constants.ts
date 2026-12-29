@@ -84,8 +84,8 @@ export const TASK_TITLES: Record<TaskType, string[]> = {
     "What's your churn rate this quarter?",
     "When are you hitting $10k MRR?",
     "Can you share updated cap table?",
-    "Intro to a potential acquirer  interested?",
-    "YC demo day prep  you ready?",
+    "Intro to a potential acquirer, interested?",
+    "YC demo day prep, you ready?",
   ],
 };
 
@@ -104,12 +104,10 @@ export const BASE_RESOLVE_TIME: Record<number, number> = {
   3: 9,
 };
 
-export const ROAST_LINES = [
-  { max: 500, line: "A founder with no runway. Embarrassing." },
-  { max: 2000, line: "Decent. Your users deserve better." },
-  { max: 5000, line: "Not bad. Victor Chen is mildly impressed." },
-  { max: Infinity, line: "Series A unlocked. Go build something real." },
-];
+/** Reaching this level while alive counts as surviving the campaign. */
+export const SURVIVAL_LEVEL = 5;
+
+export const didSurviveCampaign = (level: number) => level >= SURVIVAL_LEVEL;
 
 export const RANDOM_NAMES = [
   "Bootstrapped Barry",

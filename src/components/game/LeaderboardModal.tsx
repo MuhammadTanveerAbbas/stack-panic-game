@@ -1,4 +1,5 @@
 import { getLeaderboard } from "@/game/storage";
+import { useEscapeClose } from "@/hooks/useEscapeClose";
 import { X, Trophy } from "lucide-react";
 
 interface LeaderboardModalProps {
@@ -10,17 +11,25 @@ export function LeaderboardModal({
   onClose,
   currentPlayerName,
 }: LeaderboardModalProps) {
+  useEscapeClose(onClose);
   const board = getLeaderboard();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4">
-      <div className="neo-card p-5 sm:p-6 max-w-md w-full animate-bounce-in max-h-[90vh] flex flex-col">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Leaderboard"
+        className="neo-card p-5 sm:p-6 max-w-md w-full animate-bounce-in max-h-[90vh] flex flex-col"
+      >
         <div className="flex items-center justify-between mb-4 shrink-0">
           <h2 className="font-heading font-bold text-sm text-foreground flex items-center gap-2 uppercase tracking-wide">
             <Trophy className="w-5 h-5 text-angry-accent" /> Top Scores
           </h2>
           <button
             onClick={onClose}
+            autoFocus
+            aria-label="Close leaderboard"
             className="p-1.5 border-2 border-foreground rounded-lg hover:bg-secondary min-w-[36px] min-h-[36px] flex items-center justify-center"
             style={{ boxShadow: "2px 2px 0px hsl(0 0% 10%)" }}
           >

@@ -1,47 +1,144 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stack Panic - Can you handle the SaaS chaos?</title>
+    <title>Stack Panic: real-time SaaS ops game</title>
     <meta
       name="description"
-      content="A real-time SaaS ops game. Drag your team onto incoming tasks before they crash your product. Level up, survive the panic, and hit $10k MRR."
+      content="Drag your team onto incoming tasks before they crash your startup. Stack Panic is a free real-time browser game about surviving SaaS chaos."
     />
-    <meta name="author" content="The MVP Guy" />
-    <meta name="theme-color" content="#0d0d0d" />
-
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.groq.com;" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://stack-panic.vercel.app/" />
-    <meta property="og:title" content="Stack Panic  Can you handle the SaaS chaos?" />
-    <meta property="og:description" content="A real-time SaaS ops game. Drag your team before the stack crashes. Built for founders by founders." />
-    <meta property="og:image" content="https://stack-panic.vercel.app/og-image.png" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://stack-panic.vercel.app/" />
-    <meta name="twitter:title" content="Stack Panic  Can you handle the SaaS chaos?" />
-    <meta name="twitter:description" content="A real-time SaaS ops game. Drag your team before the stack crashes." />
-    <meta name="twitter:image" content="https://stack-panic.vercel.app/og-image.png" />
-
-    <!-- Favicon & Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
+    <meta name="author" content="Muhammad Tanveer Abbas" />
+    <meta name="publisher" content="Muhammad Tanveer Abbas" />
+    <meta name="theme-color" content="#f9f8f6" />
 
     <link rel="canonical" href="https://stack-panic.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stack Panic" />
+    <meta property="og:title" content="Stack Panic: real-time SaaS ops game" />
+    <meta
+      property="og:description"
+      content="Drag your team onto incoming tasks before they crash your startup. A free real-time browser game about surviving SaaS chaos."
+    />
+    <meta property="og:url" content="https://stack-panic.vercel.app/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://stack-panic.vercel.app/images/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Stack Panic: real-time SaaS ops game with startup chaos"
+    />
+
+    <!-- X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@m_tanveerabbas" />
+    <meta name="twitter:creator" content="@m_tanveerabbas" />
+    <meta name="twitter:title" content="Stack Panic: real-time SaaS ops game" />
+    <meta
+      name="twitter:description"
+      content="Drag your team onto incoming tasks before they crash your startup. A free real-time browser game about surviving SaaS chaos."
+    />
+    <meta name="twitter:image" content="https://stack-panic.vercel.app/images/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Stack Panic: real-time SaaS ops game with startup chaos"
+    />
+
+    <!-- Icons and manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://stack-panic.vercel.app/#website",
+            "url": "https://stack-panic.vercel.app/",
+            "name": "Stack Panic",
+            "description": "Real-time SaaS ops game with startup chaos",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://stack-panic.vercel.app/#author",
+            "name": "Muhammad Tanveer Abbas",
+            "url": "https://muhammadtanveerabbas.vercel.app/",
+            "sameAs": [
+              "https://github.com/muhammadtanveerabbas",
+              "https://linkedin.com/in/muhammadtanveerabbas",
+              "https://x.com/m_tanveerabbas"
+            ]
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://stack-panic.vercel.app/#game",
+            "name": "Stack Panic",
+            "url": "https://stack-panic.vercel.app/",
+            "description": "A free real-time browser game: drag your team onto incoming SaaS tasks before they crash your startup.",
+            "image": "https://stack-panic.vercel.app/images/og.png",
+            "genre": "Real-time strategy",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "en",
+            "author": { "@id": "https://stack-panic.vercel.app/#author" },
+            "publisher": { "@id": "https://stack-panic.vercel.app/#author" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Fallback content for crawlers and no-JS visitors. React replaces it on load. -->
+      <main style="max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: Inter, sans-serif; color: #1a1a1a">
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; margin: 0 0 12px">Stack Panic</h1>
+        <p style="font-size: 18px; margin: 0 0 16px">
+          A free real-time SaaS ops game. Drag your team onto incoming tasks
+          before they crash your startup.
+        </p>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 24px 0 8px">How to play</h2>
+        <ol style="line-height: 1.7; padding-left: 20px">
+          <li>Pick Dev, Designer or AI Agent from the team sidebar.</li>
+          <li>Drop them onto a task card, or click a member and then a task.</li>
+          <li>Match a specialist to their task type for double resolve speed.</li>
+          <li>Beat each task timer. Expired tasks cost HP.</li>
+          <li>Reach Level 5 alive to survive the campaign.</li>
+        </ol>
+        <p style="margin-top: 24px">
+          Enable JavaScript to play, or read the
+          <a href="https://github.com/MuhammadTanveerAbbas/stack-panic-game" style="color: #0f9d63">source code on GitHub</a>.
+        </p>
+      </main>
+    </div>
+    <noscript>
+      <p style="text-align: center; font-family: Inter, sans-serif">
+        Stack Panic is a browser game and needs JavaScript. The rules are listed above.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

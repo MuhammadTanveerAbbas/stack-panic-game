@@ -5,9 +5,6 @@ import {
   Save,
   Trash2,
   Trophy,
-  Bug,
-  Sparkles,
-  PhoneCall,
   TrendingUp,
   Zap,
   Users,
@@ -27,7 +24,6 @@ import {
   RefreshCw,
   Home,
   Linkedin,
-  Info,
   List,
   Code,
   Award,
@@ -40,6 +36,7 @@ import {
   loadSave,
   getLeaderboard,
   getHighScore,
+  getHistory,
 } from "@/game/storage";
 import { GameState } from "@/game/types";
 import { cn } from "@/lib/utils";
@@ -76,8 +73,8 @@ const FEATURES = [
   },
   {
     icon: TrendingUp,
-    title: "5 Escalating Levels",
-    desc: "From calm sprint to full meltdown. Survive all 5 levels to win.",
+    title: "5 Escalating Tiers",
+    desc: "Difficulty ramps across 5 tiers, then overtime keeps the pressure on.",
     color: "text-primary",
   },
   {
@@ -110,8 +107,8 @@ const HOW_TO_PLAY = [
   {
     icon: Flame,
     step: "04",
-    title: "Survive all 5 levels",
-    desc: "Reach Level 5 without losing all HP to win the run.",
+    title: "Reach Level 5",
+    desc: "Make it to Level 5 alive to survive the campaign. Past that it is overtime until the stack wins.",
   },
 ];
 
@@ -150,33 +147,6 @@ const GAME_ELEMENTS = [
   },
 ];
 
-const ACHIEVEMENTS = [
-  {
-    icon: Star,
-    title: "First Blood",
-    desc: "Resolve your first task",
-    unlocked: true,
-  },
-  {
-    icon: Flame,
-    title: "On Fire",
-    desc: "5-task resolve streak",
-    unlocked: true,
-  },
-  {
-    icon: Crown,
-    title: "Series A",
-    desc: "Score over 5,000 points",
-    unlocked: false,
-  },
-  {
-    icon: Medal,
-    title: "Survivor",
-    desc: "Complete all 5 levels",
-    unlocked: false,
-  },
-];
-
 const TECH_STACK = [
   {
     icon: Layers,
@@ -186,8 +156,8 @@ const TECH_STACK = [
   { icon: Zap, name: "Vite", desc: "Lightning-fast dev server & build tool" },
   {
     icon: Cpu,
-    name: "Groq API (llama-3.3-70b)",
-    desc: "AI-powered task generation",
+    name: "Groq API (gpt-oss-120b)",
+    desc: "Optional AI-powered task generation",
   },
   {
     icon: MousePointer,
@@ -218,8 +188,37 @@ export function LandingPage({
   const inputRef = useRef<HTMLInputElement>(null);
   const saveInfo = getSaveInfo();
   const leaderboard = getLeaderboard();
+  const history = getHistory();
   const storedHigh = getHighScore();
   const displayHigh = Math.max(highScore, storedHigh);
+
+  /** Achievements are derived from real stored runs, never hardcoded. */
+  const achievements = [
+    {
+      icon: Star,
+      title: "First Blood",
+      desc: "Resolve your first task",
+      unlocked: history.some((r) => r.resolved > 0),
+    },
+    {
+      icon: Flame,
+      title: "On Fire",
+      desc: "5-task resolve streak",
+      unlocked: history.some((r) => (r.bestStreak ?? 0) >= 5),
+    },
+    {
+      icon: Crown,
+      title: "Series A",
+      desc: "Score over 5,000 points",
+      unlocked: leaderboard.some((e) => e.score > 5000),
+    },
+    {
+      icon: Medal,
+      title: "Survivor",
+      desc: "Reach Level 5",
+      unlocked: history.some((r) => r.level >= 5),
+    },
+  ];
 
   useEffect(() => {
     if (showNamePrompt && inputRef.current) inputRef.current.focus();
@@ -236,7 +235,7 @@ export function LandingPage({
     const result = nameSchema.safeParse(trimmed);
 
     if (!result.success) {
-      setError(result.error.errors[0].message);
+      setError(result.error.issues[0].message);
       return;
     }
 
@@ -574,7 +573,7 @@ export function LandingPage({
             Milestones to chase across your runs
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            {ACHIEVEMENTS.map(({ icon: Icon, title, desc, unlocked }) => (
+            {achievements.map(({ icon: Icon, title, desc, unlocked }) => (
               <div
                 key={title}
                 className={`neo-card p-5 flex flex-col gap-3 ${!unlocked ? "opacity-50" : ""}`}
@@ -766,7 +765,7 @@ export function LandingPage({
                 rel="noopener noreferrer"
                 className="neo-button bg-secondary text-foreground text-xs px-3 py-2 flex items-center gap-1.5 min-h-[36px]"
               >
-                <img src="/x-icon.svg" alt="X" className="w-3.5 h-3.5" /> X
+                <img src="/icons/x-icon.svg" alt="X" className="w-3.5 h-3.5" /> X
               </a>
               <a
                 href="https://linkedin.com/in/MuhammadTanveerAbbas"
@@ -784,12 +783,12 @@ export function LandingPage({
               Built with <span className="text-angry-accent">❤️</span> and too much caffeine
             </p>
             <a
-              href="https://themvpguy.vercel.app"
+              href="https://muhammadtanveerabbas.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-body text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
             >
-              Made by <span className="font-heading font-bold text-primary underline">The MVP Guy</span>
+              Built by <span className="font-heading font-bold text-primary underline">Tanveer</span>
             </a>
           </div>
         </div>

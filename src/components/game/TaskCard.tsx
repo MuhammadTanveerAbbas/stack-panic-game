@@ -54,7 +54,15 @@ const badgeBgMap = {
   investor_ping: "bg-investor-accent/15",
 };
 
-export function TaskCard({ task }: { task: Task }) {
+export function TaskCard({
+  task,
+  assigneeName,
+  onAssign,
+}: {
+  task: Task;
+  assigneeName?: string;
+  onAssign?: () => void;
+}) {
   const { setNodeRef, isOver } = useDroppable({ id: task.id });
   const timePercent = (task.timeToExpire / task.maxTime) * 100;
   const isUrgent = task.timeToExpire < 5;
@@ -148,6 +156,13 @@ export function TaskCard({ task }: { task: Task }) {
             />
           </div>
         </div>
+      ) : assigneeName && onAssign ? (
+        <button
+          onClick={onAssign}
+          className="w-full border-2 border-primary bg-primary/10 text-primary rounded-xl py-2 sm:py-2.5 text-xs font-mono font-bold transition-all hover:bg-primary hover:text-primary-foreground"
+        >
+          ASSIGN {assigneeName.toUpperCase()}
+        </button>
       ) : (
         <div
           className={cn(

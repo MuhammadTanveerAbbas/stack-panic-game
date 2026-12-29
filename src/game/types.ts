@@ -38,6 +38,8 @@ export type GameState = {
   tasksCrashed: number;
   lastSpawnTime: number;
   levelStartTime: number;
+  /** Timestamp of the current pause, 0 while running. Used to freeze the level clock. */
+  pausedAt: number;
   flashRed: boolean;
   playerName: string;
 };
@@ -48,6 +50,7 @@ export type GameRecord = {
   level: number;
   resolved: number;
   crashed: number;
+  bestStreak?: number;
   date: string;
   outcome: 'survived' | 'crashed';
 };

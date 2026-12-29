@@ -1,6 +1,6 @@
 import { ROAST_LINES } from "@/game/ui-constants";
 import { GameState } from "@/game/types";
-import { isLeaderboardWorthy } from "@/game/storage";
+import { didSurviveCampaign } from "@/game/constants";
 import {
   RotateCcw,
   Copy,
@@ -12,20 +12,21 @@ import {
 
 interface GameOverScreenProps {
   state: GameState;
+  madeBoard: boolean;
   onRestart: () => void;
   onShowLeaderboard: () => void;
 }
 
 export function GameOverScreen({
   state,
+  madeBoard,
   onRestart,
   onShowLeaderboard,
 }: GameOverScreenProps) {
-  const survived = state.level >= 5;
+  const survived = didSurviveCampaign(state.level);
   const roast =
     ROAST_LINES.find((r) => state.score < r.max)?.line ||
     ROAST_LINES[ROAST_LINES.length - 1].line;
-  const madeBoard = isLeaderboardWorthy(state.score);
 
   const shareText = `I scored ${state.score.toLocaleString()} in Stack Panic 🎮\nLevel ${state.level} · ${state.tasksResolved} tasks resolved · ${state.tasksCrashed} crashed`;
 
@@ -42,7 +43,12 @@ export function GameOverScreen({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 overflow-y-auto py-4">
-      <div className="neo-card p-6 sm:p-8 max-w-md w-full animate-bounce-in my-auto">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Run results"
+        className="neo-card p-6 sm:p-8 max-w-md w-full animate-bounce-in my-auto"
+      >
         <div className="flex items-center gap-3 mb-5 sm:mb-6">
           {survived ? (
             <PartyPopper className="w-7 h-7 sm:w-8 sm:h-8 text-primary" />
@@ -54,7 +60,7 @@ export function GameOverScreen({
               survived ? "text-primary" : "text-destructive"
             }`}
           >
-            {survived ? "YOU SURVIVED!" : "PRODUCT CRASHED"}
+            {survived ? "CAMPAIGN SURVIVED!" : "PRODUCT CRASHED"}
           </h2>
         </div>
 

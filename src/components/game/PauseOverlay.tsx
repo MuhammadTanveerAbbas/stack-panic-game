@@ -1,4 +1,5 @@
 import { Play, X, Home } from "lucide-react";
+import { useEscapeClose } from "@/hooks/useEscapeClose";
 
 interface PauseOverlayProps {
   onResume: () => void;
@@ -7,8 +8,14 @@ interface PauseOverlayProps {
 }
 
 export function PauseOverlay({ onResume, onQuit, onHome }: PauseOverlayProps) {
+  useEscapeClose(onResume);
   return (
-    <div className="absolute inset-0 z-40 flex items-center justify-center bg-background/80 px-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Game paused"
+      className="absolute inset-0 z-40 flex items-center justify-center bg-background/80 px-4"
+    >
       <div className="text-center animate-bounce-in">
         <p className="text-2xl sm:text-3xl font-heading font-bold text-foreground mb-6">
           PAUSED

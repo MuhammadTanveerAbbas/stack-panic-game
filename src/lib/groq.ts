@@ -1,52 +1,28 @@
 import { TaskType } from "@/game/types";
 
 /**
- * Fetches a dynamic task title from Groq AI based on the task type.
- * Falls back to null if the API key is missing or the request fails.
+ * Asks the serverless proxy for a dynamic task title.
+ * Falls back to null when the proxy or AI is unavailable, and the caller
+ * then uses a curated title.
  */
 export async function generateTaskTitle(type: TaskType): Promise<string | null> {
-  const apiKey = import.meta.env.VITE_GROQ_API_KEY;
-  
-  if (!apiKey) {
-    return null;
-  }
-
   try {
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const response = await fetch("/api/generate-task", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        messages: [
-          {
-            role: "system",
-            content: "You are a witty SaaS operations manager. Generate a short, funny, and realistic task title for a game called 'Stack Panic'. The task type is provided. Keep it under 60 characters. Return only the title text, no quotes or prefix.",
-          },
-          {
-            role: "user",
-            content: `Generate a title for a task of type: ${type.replace("_", " ")}`,
-          },
-        ],
-        temperature: 0.8,
-        max_tokens: 30,
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type }),
     });
 
     if (!response.ok) {
-      throw new Error(`Groq API error: ${response.statusText}`);
+      throw new Error(`Task title API responded ${response.status}`);
     }
 
     const data = await response.json();
-    const title = data.choices[0]?.message?.content?.trim();
-    
-    // Basic sanitization: remove quotes if the AI included them
-    return title ? title.replace(/^["']|["']$/g, "") : null;
+    const title = typeof data.title === "string" ? data.title.trim() : "";
+    return title ? title.slice(0, 60) : null;
   } catch (error) {
-    // We log the error but don't crash the game - the caller will use a fallback
-    console.error("Failed to generate AI task title:", error);
+    // AI titles are optional. The game keeps playing with curated titles.
+    console.warn("AI task title unavailable:", error);
     return null;
   }
 }

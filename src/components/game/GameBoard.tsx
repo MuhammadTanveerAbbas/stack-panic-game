@@ -2,6 +2,7 @@ import { useCallback, useState, useRef, useEffect } from "react";
 import {
   DndContext,
   DragEndEvent,
+  KeyboardSensor,
   MouseSensor,
   TouchSensor,
   useSensor,
@@ -25,10 +26,11 @@ import {
   addHistory,
   addToLeaderboard,
   getMuted,
+  isLeaderboardWorthy,
   setMuted as saveMuted,
   getPlayerName,
 } from "@/game/storage";
-import { LEVEL_UP_MESSAGES } from "@/game/constants";
+import { didSurviveCampaign, LEVEL_UP_MESSAGES } from "@/game/constants";
 import { LayoutGrid, Users, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function GameBoard() {
@@ -38,6 +40,11 @@ export default function GameBoard() {
   const [showHistory, setShowHistory] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+
+  /** Click or keyboard mode: pick a member, then pick a task. Also the a11y path for drag and drop. */
+  const [selectedMember, setSelectedMember] = useState<string | null>(null);
+  /** Whether the finished run made the leaderboard, decided before the entry is added. */
+  const [madeBoard, setMadeBoard] = useState(false);
 
   /** On mobile the team sidebar is hidden by default and toggled via a button. */
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -55,20 +62,49 @@ export default function GameBoard() {
   const touchSensor = useSensor(TouchSensor, {
     activationConstraint: { delay: 100, tolerance: 5 },
   });
-  const sensors = useSensors(mouseSensor, touchSensor);
+  const keyboardSensor = useSensor(KeyboardSensor);
+  const sensors = useSensors(mouseSensor, touchSensor, keyboardSensor);
 
   useEffect(() => {
+    const isInteractive = (target: EventTarget | null) =>
+      target instanceof HTMLElement &&
+      !!target.closest("button, a, input, textarea, select, [role='button']");
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement) return;
-      if (e.code === "Space" || e.code === "KeyP") {
+      /** Space must stay available to focused controls and to dnd-kit pickup. */
+      if (
+        e.code === "KeyP" ||
+        (e.code === "Space" && !isInteractive(e.target))
+      ) {
         e.preventDefault();
         if (state.gameStatus === "playing" || state.gameStatus === "paused")
           togglePause();
+        return;
+      }
+      if (e.code === "Escape") setSelectedMember(null);
+      const byKey: Record<string, string> = {
+        Digit1: "dev",
+        Digit2: "designer",
+        Digit3: "ai",
+      };
+      const memberId = byKey[e.code];
+      if (memberId && state.gameStatus === "playing") {
+        const member = state.team.find((m) => m.id === memberId && m.available);
+        if (member)
+          setSelectedMember((prev) => (prev === memberId ? null : memberId));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [state.gameStatus, togglePause]);
+  }, [state.gameStatus, state.team, togglePause]);
+
+  /** Clears the selection when the chosen member gets busy or the run ends. */
+  useEffect(() => {
+    if (!selectedMember) return;
+    const member = state.team.find((m) => m.id === selectedMember);
+    if (!member?.available || state.gameStatus !== "playing")
+      setSelectedMember(null);
+  }, [state.team, selectedMember, state.gameStatus]);
 
   useEffect(() => {
     if (muted || state.gameStatus !== "playing") return;
@@ -114,15 +150,21 @@ export default function GameBoard() {
         level: state.level,
         resolved: state.tasksResolved,
         crashed: state.tasksCrashed,
+        bestStreak: state.bestStreak,
         date: new Date().toISOString(),
-        outcome: state.level >= 5 ? "survived" : "crashed",
+        outcome: didSurviveCampaign(state.level) ? "survived" : "crashed",
       });
-      addToLeaderboard({
-        name: state.playerName || "Anonymous",
-        score: state.score,
-        level: state.level,
-        date: new Date().toISOString(),
-      });
+      /** Decide worthiness before inserting, or the check reads its own entry. */
+      const worthy = isLeaderboardWorthy(state.score);
+      if (worthy) {
+        addToLeaderboard({
+          name: state.playerName || "Anonymous",
+          score: state.score,
+          level: state.level,
+          date: new Date().toISOString(),
+        });
+      }
+      setMadeBoard(worthy);
     }
     if (state.gameStatus !== "gameover") gameOverHandled.current = false;
   }, [
@@ -132,6 +174,7 @@ export default function GameBoard() {
     state.tasksResolved,
     state.tasksCrashed,
     state.playerName,
+    state.bestStreak,
   ]);
 
   const handleToggleMute = useCallback(() => {
@@ -146,8 +189,19 @@ export default function GameBoard() {
       const { active, over } = event;
       if (over && active) assignMember(over.id as string, active.id as string);
       setSidebarOpen(false);
+      setSelectedMember(null);
     },
     [assignMember],
+  );
+
+  /** Click or keyboard assignment: the selected member resolves the chosen task. */
+  const handleAssignSelected = useCallback(
+    (taskId: string) => {
+      if (!selectedMember) return;
+      assignMember(taskId, selectedMember);
+      setSelectedMember(null);
+    },
+    [assignMember, selectedMember],
   );
 
   const handleRestart = useCallback(() => {
@@ -219,7 +273,16 @@ export default function GameBoard() {
               Your Team
             </h2>
             {state.team.map((member) => (
-              <TeamMemberToken key={member.id} member={member} />
+              <TeamMemberToken
+                key={member.id}
+                member={member}
+                selected={selectedMember === member.id}
+                onSelect={() =>
+                  setSelectedMember((prev) =>
+                    prev === member.id ? null : member.id,
+                  )
+                }
+              />
             ))}
             <div className="mt-auto pt-4 border-t-2 border-foreground/20">
               <p className="text-[11px] text-muted-foreground leading-relaxed font-body">
@@ -263,7 +326,16 @@ export default function GameBoard() {
                 }}
               >
                 {state.tasks.map((task) => (
-                  <TaskCard key={task.id} task={task} />
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    assigneeName={
+                      selectedMember
+                        ? state.team.find((m) => m.id === selectedMember)?.name
+                        : undefined
+                    }
+                    onAssign={() => handleAssignSelected(task.id)}
+                  />
                 ))}
               </div>
             )}
@@ -279,6 +351,7 @@ export default function GameBoard() {
         {state.gameStatus === "gameover" && (
           <GameOverScreen
             state={state}
+            madeBoard={madeBoard}
             onRestart={handleRestart}
             onShowLeaderboard={() => setShowLeaderboard(true)}
           />
