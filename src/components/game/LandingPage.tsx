@@ -307,12 +307,12 @@ export function LandingPage({
 
       {/* ── NAVBAR ── */}
       <nav className="sticky top-0 z-40 border-b-2 border-foreground bg-card/95 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
           <button
             onClick={() => scrollTo("hero")}
-            className="font-heading font-bold text-lg flex items-center gap-2"
+            className="font-heading font-bold text-base sm:text-lg flex items-center gap-2 whitespace-nowrap"
           >
-            <img src="/favicon.svg" alt="Stack Panic" className="w-7 h-7" />
+            <img src="/favicon.svg" alt="Stack Panic" className="w-6 h-6 sm:w-7 sm:h-7" />
             STACK PANIC
           </button>
           
@@ -345,10 +345,10 @@ export function LandingPage({
           
           <button
             onClick={() => setShowNamePrompt(true)}
-            className="neo-button bg-primary text-primary-foreground text-sm px-5 py-2.5 flex items-center gap-2 min-h-[44px]"
+            className="neo-button bg-primary text-primary-foreground text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center gap-1.5 sm:gap-2 min-h-[40px] sm:min-h-[44px] whitespace-nowrap"
             style={{ boxShadow: "3px 3px 0px hsl(0 0% 10%)" }}
           >
-            <Rocket className="w-4 h-4" /> Play Now
+            <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Play Now
           </button>
         </div>
       </nav>
@@ -364,22 +364,22 @@ export function LandingPage({
         <div className="absolute bottom-16 right-8 w-14 h-14 rounded-xl border-2 border-foreground/10 bg-angry/10 -rotate-6 pointer-events-none hidden sm:block" />
         <div className="absolute top-1/3 right-12 w-8 h-8 rounded-lg border-2 border-foreground/10 bg-feature/20 rotate-45 pointer-events-none hidden lg:block" />
 
-        <div className="max-w-5xl mx-auto px-4 pt-16 pb-14 sm:pt-24 sm:pb-20 text-center relative">
+        <div className="max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-24 sm:pb-20 text-center relative">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 neo-card px-3 py-1.5 text-xs font-mono text-muted-foreground mb-8">
+          <div className="inline-flex items-center gap-2 neo-card px-3 py-1.5 text-xs font-mono text-muted-foreground mb-6 sm:mb-8">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             Real-time SaaS ops game
             <span className="w-2 h-2 rounded-full bg-angry-accent animate-pulse" />
           </div>
 
           {/* Logo + Title lockup */}
-          <div className="flex items-center justify-center gap-4 mb-5">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-5">
             <img
               src="/favicon.svg"
               alt="Stack Panic"
-              className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24"
+              className="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24"
             />
-            <h1 className="font-heading font-bold text-6xl sm:text-8xl md:text-9xl tracking-tight leading-none">
+            <h1 className="font-heading font-bold text-4xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight leading-none">
               STACK<span className="text-primary">PANIC</span>
             </h1>
           </div>
@@ -412,30 +412,30 @@ export function LandingPage({
           )}
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8 sm:mb-10 max-w-md sm:max-w-none mx-auto">
             {saveInfo ? (
               <>
                 <button
                   onClick={handleContinue}
-                  className="neo-button bg-primary text-primary-foreground font-heading font-bold text-base px-8 py-4 flex items-center gap-3 min-h-[52px]"
+                  className="neo-button bg-primary text-primary-foreground font-heading font-bold text-sm sm:text-base w-full sm:w-auto justify-center px-5 sm:px-8 py-4 flex items-center gap-2 sm:gap-3 min-h-[52px]"
                 >
-                  <Play className="w-5 h-5" /> CONTINUE Lv.{saveInfo.level} ·{" "}
+                  <Play className="w-5 h-5 shrink-0" /> CONTINUE Lv.{saveInfo.level} ·{" "}
                   {saveInfo.score.toLocaleString()}pts
                 </button>
                 <button
                   onClick={() => setShowNamePrompt(true)}
-                  className="neo-button bg-card text-foreground font-heading font-bold text-base px-8 py-4 flex items-center gap-3 min-h-[52px]"
+                  className="neo-button bg-card text-foreground font-heading font-bold text-sm sm:text-base w-full sm:w-auto justify-center px-5 sm:px-8 py-4 flex items-center gap-2 sm:gap-3 min-h-[52px]"
                 >
-                  <Trash2 className="w-5 h-5" /> NEW GAME
+                  <Trash2 className="w-5 h-5 shrink-0" /> NEW GAME
                 </button>
               </>
             ) : (
               <button
                 onClick={() => setShowNamePrompt(true)}
-                className="neo-button bg-primary text-primary-foreground font-heading font-bold text-xl px-14 py-5 flex items-center gap-3 min-h-[60px]"
+                className="neo-button bg-primary text-primary-foreground font-heading font-bold text-lg sm:text-xl w-full sm:w-auto justify-center px-8 sm:px-14 py-4 sm:py-5 flex items-center gap-3 min-h-[56px] sm:min-h-[60px]"
                 style={{ boxShadow: "5px 5px 0px hsl(0 0% 10%)" }}
               >
-                <Rocket className="w-6 h-6" /> START GAME
+                <Rocket className="w-5 h-5 sm:w-6 sm:h-6" /> START GAME
               </button>
             )}
           </div>
@@ -627,6 +627,7 @@ export function LandingPage({
                 </button>
               </div>
             ) : (
+              <div className="overflow-x-auto">
               <table className="w-full text-xs font-mono">
                 <thead>
                   <tr className="text-muted-foreground border-b-2 border-foreground bg-secondary/50">
@@ -664,6 +665,7 @@ export function LandingPage({
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </div>
@@ -711,17 +713,17 @@ export function LandingPage({
           <p className="text-muted-foreground font-body mb-8 max-w-md mx-auto">
             Your product won't save itself. Get in there.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
             <button
               onClick={() => setShowNamePrompt(true)}
-              className="neo-button bg-primary text-primary-foreground font-heading font-bold text-lg px-12 py-4 flex items-center gap-3 min-h-[56px]"
+              className="neo-button bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg w-full sm:w-auto justify-center px-8 sm:px-12 py-4 flex items-center gap-3 min-h-[56px]"
             >
               <Rocket className="w-5 h-5" /> START GAME
             </button>
             {saveInfo && (
               <button
                 onClick={handleContinue}
-                className="neo-button bg-card text-foreground font-heading font-bold text-base px-8 py-4 flex items-center gap-3 min-h-[52px]"
+                className="neo-button bg-card text-foreground font-heading font-bold text-base w-full sm:w-auto justify-center px-8 py-4 flex items-center gap-3 min-h-[52px]"
               >
                 <RefreshCw className="w-4 h-4" /> RESUME Lv.{saveInfo.level}
               </button>
@@ -744,7 +746,7 @@ export function LandingPage({
               </span>
             </div>
             
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 onClick={() => scrollTo("hero")}
                 className="neo-button bg-secondary text-foreground text-xs px-3 py-2 flex items-center gap-1.5 min-h-[36px]"
